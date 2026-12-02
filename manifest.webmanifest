@@ -1,0 +1,26 @@
+{
+  "name": "Guitar Lab 吉他實驗室",
+  "short_name": "Guitar Lab",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d151c",
+  "theme_color": "#111c25",
+  "lang": "zh-Hant",
+  "description": "自訂調音器、和弦指法、音階與 Pat Martino 幾何和聲",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
