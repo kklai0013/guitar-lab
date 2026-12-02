@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#111c25"><meta name="description" content="全四度、自訂調音、和弦與音階指板工具"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Guitar Lab</title>
+<style>
+:root{color-scheme:dark;--bg:#0d151c;--panel:#17232d;--line:#30414e;--muted:#9bafbd;--fg:#edf5f6;--accent:#4bd4b1;--root:#e8856b;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-size:15px;line-height:1.6}main{max-width:1120px;margin:auto;padding:20px 16px 60px}header{display:flex;align-items:center;justify-content:space-between;gap:16px}h1{font-size:29px;letter-spacing:-.6px;margin:0}h2{font-size:22px;margin:0 0 12px}h3{font-size:16px;margin:12px 0}p{margin:8px 0}small,.muted{color:var(--muted);font-size:12px}button,select,input{font:inherit}button,select,input[type=number]{background:#1c2b36;color:var(--fg);border:1px solid var(--line);border-radius:9px;padding:10px 12px;min-height:44px}button{cursor:pointer}button:hover{border-color:var(--accent)}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}button.active,.primary{background:var(--accent);color:#102721;border-color:var(--accent);font-weight:700}button:disabled{opacity:.5;cursor:default}nav{display:flex;gap:6px;overflow-x:auto;padding:14px 0;scrollbar-width:thin}nav button{white-space:nowrap;flex:1}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}.topbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:10px}.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-bottom:14px}.controls label{display:flex;flex-direction:column;gap:4px;flex:1;min-width:120px;color:var(--muted);font-size:13px}.controls label.check{flex-direction:row;align-items:center;min-height:44px;color:var(--fg);flex:0 1 auto}input[type=checkbox]{accent-color:var(--accent);width:18px;height:18px}input[type=range]{accent-color:var(--accent);min-height:32px;width:100%}.strings{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.stringSetting{display:flex;flex-direction:column;gap:5px;text-align:center;color:var(--muted)}.stringSetting select{padding:7px 2px;width:100%;text-align:center}.meter{text-align:center;max-width:400px;margin:auto}.actual{font-size:60px;font-weight:750;line-height:1.1;letter-spacing:-3px}.meter svg{max-width:340px;width:100%;display:block;margin:auto}.cents{font-variant-numeric:tabular-nums;font-size:21px;font-weight:650}.status{margin:8px 0;font-size:17px}.good{color:var(--accent)}.warn{color:#ffbb70}.targets{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin:14px 0}.targets button{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 2px;min-height:68px}.targets button.active small{color:#24574c}.actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}.actions button{flex:1}.wide{width:100%;max-width:440px;margin:12px auto;display:block}.voicings{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.voicing{background:#111c25;border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;min-width:0}.voicingHead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;width:100%;gap:5px}.voicingHead strong{font-size:19px}.diagram{width:100%;max-width:220px;max-height:270px;display:block}.tiny{fill:currentColor;font-size:11px}.dotText{fill:#102721;font-size:10px;font-weight:700}.alias{color:#9ed9ca}.tabnums{font-variant-numeric:tabular-nums;letter-spacing:.4px;font-size:14px}.board{overflow:auto;border:1px solid var(--line);border-radius:10px;background:#111c25;padding:4px}.formula{display:grid;gap:8px;margin:12px 0}.formula div{background:#111c25;border-radius:8px;padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.formula b{font-size:16px;letter-spacing:1px}.legend{display:flex;gap:12px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:12px}.dot{width:10px;height:10px;display:inline-block;border-radius:50%;background:var(--accent);margin-right:4px}.dot.root{background:var(--root)}table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;vertical-align:top;padding:9px 7px;border-bottom:1px solid var(--line)}th{color:var(--muted)}dialog{color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:14px;max-width:90%;padding:20px}dialog::backdrop{background:#0008}[hidden]{display:none!important}footer{color:var(--muted);text-align:center;font-size:12px;padding:10px 0}a{color:var(--accent)}.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}.notice{font-size:13px;color:var(--muted);border-left:2px solid var(--accent);padding-left:10px;margin:12px 0}@media(max-width:680px){main{padding:12px 10px 40px}.panel{padding:13px}.split{grid-template-columns:1fr}.strings{grid-template-columns:repeat(3,minmax(0,1fr))}.targets{grid-template-columns:repeat(3,minmax(0,1fr))}.targets button:first-child{grid-column:1/-1;min-height:42px}.targets button{min-height:56px}.voicings{grid-template-columns:repeat(2,minmax(0,1fr))}.voicing{padding:8px}.controls label{min-width:110px}.voicing .actions{width:100%}.voicing .actions button{padding:6px;min-height:40px}.actual{font-size:52px}}@media(max-width:350px){.voicings{grid-template-columns:1fr}}
+</style></head>
+<body><main><header><div><h1>Guitar Lab</h1><div class="muted" id="tuningSummary"></div></div><button id="installHelp">安裝 / 說明</button></header><nav id="tabs" aria-label="功能"><button class="active" data-tab="tuner" aria-selected="true">調音器</button><button data-tab="chords" aria-selected="false">和弦</button><button data-tab="scales" aria-selected="false">音階</button><button data-tab="pat" aria-selected="false">Pat 理論</button><button data-tab="favorites" aria-selected="false">收藏</button></nav>
+<section class="panel"><div class="topbar"><h2 style="margin:0">調音設定</h2><small id="range"></small></div><div class="controls"><label>調音方式<select id="preset"><option value="fourths">全四度 E–A–D–G–C–F</option><option value="fourthsLow">全四度降半音 E♭ 起始</option><option value="standard">標準調音</option><option value="thirds">全大三度 E 起始</option><option value="thirdsHigh">全大三度 G 起始</option><option value="custom">自訂調音</option></select></label><label>A4 基準 (Hz)<input id="a4" type="number" min="415" max="466" step="1" value="440"></label><label>品格數<select id="frets"><option>19</option><option>20</option><option>21</option><option>22</option><option selected>24</option></select></label></div><div class="strings" id="strings"></div><p class="muted" id="intervals"></p><p class="notice">使用調音器前請確認八度。若張力異常，先停止拉緊；全大三度可能需要更換弦徑。</p></section>
+<section data-panel="tuner" class="panel"><h2>即時調音器</h2><div class="meter"><p id="targetInfo" class="muted"></p><div id="actual" class="actual">—</div><div id="actualHz" class="muted">— Hz</div><svg viewBox="0 0 320 163" aria-label="音準指針"><path d="M 40 145 A 120 120 0 0 1 280 145" fill="none" stroke="#324654" stroke-width="9" stroke-linecap="round"/><path d="M 151 25.3 A 120 120 0 0 1 169 25.3" fill="none" stroke="#54d6a0" stroke-width="9" stroke-linecap="round"/><g stroke="#78909f"><path d="M160 39v12 M104 55l7 10 M216 55l-7 10 M62 96l11 5 M258 96l-11 5"/></g><text x="45" y="159" fill="#9bafbd" font-size="11">−50</text><text x="275" y="159" fill="#9bafbd" text-anchor="end" font-size="11">+50</text><text x="160" y="19" fill="#9bafbd" text-anchor="middle" font-size="11">0</text><path id="needle" d="M160 145 L160 48" stroke="#82929d" stroke-width="3" stroke-linecap="round"/><circle cx="160" cy="145" r="6" fill="#9bafbd"/></svg><div id="cents" class="cents">—</div><div id="tuneStatus" class="status">撥一條弦</div></div><div id="targets" class="targets"></div><button id="mic" class="primary wide">開始調音</button><p class="muted" id="micState" style="text-align:center">麥克風未啟用</p><div class="actions"><button id="tone">播放選定弦（自動時為第6弦）</button><button id="allTones">依序播放六弦</button></div><p class="notice">單音偵測：一次撥一條弦，避免同時刷弦。自動模式會匹配最接近的空弦；若偏差太大，請手動選弦。</p></section>
+<section data-panel="chords" class="panel" hidden><h2>和弦指法</h2><div class="controls"><label>根音<select id="croot"></select></label><label>和弦種類<select id="ctype"></select></label><label>演奏弦數<select id="ccount"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label><label>低音 / 轉位<select id="cbass"><option value="-1">不限</option></select></label><label>最大伸展<select id="cspan"><option>2</option><option>3</option><option selected>4</option><option>5</option></select></label><label>偏好把位 <span id="cposLabel">5</span><input id="cpos" type="range" min="1" max="18" value="5"></label></div><div class="controls"><label class="check"><input id="copen" type="checkbox">允許空弦</label><label class="check"><input id="cshell" type="checkbox">省略完全五度</label><label class="check"><input id="cplayable" type="checkbox" checked>估計最多四指</label></div><p id="chordFormula"></p><div class="legend"><span><i class="dot root"></i>根音</span><span><i class="dot"></i>其他音</span><span>圓點數字 = 相對根音半音；× = 不彈</span></div><p class="muted" id="chordCount"></p><div class="voicings" id="chordResults"></div><p class="notice">相鄰弦組、音集合與低音均由實際調音計算。手指數及難度只是幾何估計，請實際試按；含空弦的指型不一定可平移。</p></section>
+<section data-panel="scales" class="panel" hidden><h2>音階與固定指型</h2><div class="controls"><label>根音<select id="sroot"></select></label><label>音階<select id="stype"></select></label><label>指板標記<select id="slabels"><option value="note">音名</option><option value="interval">相對半音</option></select></label><label>起始弦<select id="sstring"><option>6</option><option selected>5</option><option>4</option><option>3</option></select></label><label>偏好根音品格 <span id="sposLabel">7</span><input id="spos" type="range" min="0" max="18" value="7"></label></div><div class="controls"><label class="check"><input id="smodule" type="checkbox" checked>顯示一個八度固定指型</label></div><h3 id="scaleTitle"></h3><div id="scaleSteps" class="formula"></div><div class="legend"><span><i class="dot root"></i>根音</span><span><i class="dot"></i>音階音</span><span>亮色圓點：建議路徑</span></div><div id="fretboard" class="board"></div><p id="scaleRun"></p><button id="scalePlay">試聽音階</button><p class="notice">固定指型以最小橫向伸展搜尋；均勻調音可保持指型平移，遇到空弦或指板邊界需要換把位。</p></section>
+<section data-panel="pat" class="panel" hidden><h2>Pat Martino 幾何和聲</h2><div class="controls"><label>母和弦根音<select id="proot"></select></label><label>母指型<select id="pkind"><option value="aug">增三：0、4、8</option><option value="dim7">減七：0、3、6、9</option></select></label></div><p id="patFormula"></p><div class="voicings" id="patResults"></div><h3>小調轉換（可用素材）</h3><div style="overflow:auto"><table><thead><tr><th>原和弦</th><th>可用小調</th><th>音組關係</th></tr></thead><tbody id="minorMap"></tbody></table></div><p class="notice">這裡用音集合展示對稱和弦及小調轉換的例子，不是 Pat Martino 教材的完整複製；實際即興要考量調性、旋律及和聲功能。</p></section>
+<section data-panel="favorites" class="panel" hidden><h2>收藏的指型</h2><p class="muted">收藏與設定保留在目前瀏覽器，不會上傳，也不會跨裝置同步。</p><div class="voicings" id="favResults"></div></section>
+<footer>Guitar Lab · v0.1.0 · 本機音訊分析 · A4 可調 · <a href="https://github.com/kklai0013/guitar-lab">原始碼</a></footer>
+<dialog id="installDialog"><h2>加入主畫面</h2><p>iPhone：Safari → 分享 → 加入主畫面。</p><p>Android：Chrome 選單 → 安裝應用程式或加入主畫面。</p><p>電腦：Chrome / Edge 網址列或選單 → 安裝此網站。</p><p class="muted">首次需連線載入。離線快取與麥克風支援取決於瀏覽器。</p><button id="closeHelp">關閉</button></dialog>
+</main><script>window.GL=(function core(){
+  const names=['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
+  const pc=n=>((n%12)+12)%12;
+  const note=n=>names[pc(n)]+(Math.floor(n/12)-1);
+  const hz=(n,a=440)=>a*2**((n-69)/12);
+  const midi=(f,a=440)=>69+12*Math.log2(f/a);
+  const types=[
+    ['','大三',[0,4,7]],['m','小三',[0,3,7]],['aug','增三',[0,4,8]],['dim','減三',[0,3,6]],['sus2','掛二',[0,2,7]],['sus4','掛四',[0,5,7]],['5','五度',[0,7]],
+    ['maj7','大七',[0,4,7,11]],['7','屬七',[0,4,7,10]],['m7','小七',[0,3,7,10]],['m6','小六',[0,3,7,9]],['6','大六',[0,4,7,9]],['m7♭5','半減七',[0,3,6,10]],['dim7','減七',[0,3,6,9]],['mMaj7','小大七',[0,3,7,11]],['7sus4','掛四屬七',[0,5,7,10]],['9','屬九',[0,4,7,10,2]],['maj9','大九',[0,4,7,11,2]],['m9','小九',[0,3,7,10,2]],['add9','加九',[0,4,7,2]]
+  ];
+  const scales=[['自然小調',[0,2,3,5,7,8,10]],['Dorian 多利安',[0,2,3,5,7,9,10]],['旋律小調（爵士）',[0,2,3,5,7,9,11]],['和聲小調',[0,2,3,5,7,8,11]],['小五聲',[0,3,5,7,10]],['大調',[0,2,4,5,7,9,11]],['Mixolydian',[0,2,4,5,7,9,10]],['Lydian',[0,2,4,6,7,9,11]],['Locrian',[0,1,3,5,6,8,10]],['全音',[0,2,4,6,8,10]],['半全減音階',[0,1,3,4,6,7,9,10]],['增三琶音',[0,4,8]],['減七琶音',[0,3,6,9]],['半音',[0,1,2,3,4,5,6,7,8,9,10,11]]];
+  const presets={'fourths':[40,45,50,55,60,65],'fourthsLow':[39,44,49,54,59,64],'standard':[40,45,50,55,59,64],'thirds':[40,44,48,52,56,60],'thirdsHigh':[43,47,51,55,59,63]};
+  const key=arr=>Array.from(new Set(arr.map(pc))).sort((a,b)=>a-b).join(',');
+  function aliases(pitches){
+    const k=key(pitches),out=[];
+    for(let r=0;r<12;r++) for(const [id,label,ints] of types) if(key(ints.map(i=>r+i))===k)out.push({root:r,id,label,name:names[r]+id});
+    return out;
+  }
+  function fingerEstimate(f){
+    let fingers=0;
+    for(const v of [...new Set(f.filter(n=>n>0))]){
+      let segment=false,hit=false;
+      for(let i=0;i<=f.length;i++){
+        if(i===f.length||f[i]<v){if(segment&&hit)fingers++;segment=false;hit=false;}
+        else{segment=true;if(f[i]===v)hit=true;}
+      }
+    }
+    return fingers;
+  }
+  function chordShapes(tuning,root,ints,{count=ints.length,max=24,span=4,open=false,bass=-1,anchor=5,limit=80,playable=true}={}){
+    const allowed=new Set(ints.map(i=>pc(root+i))),out=[];
+    if(count<ints.length||count>6||count<2)return out;
+    for(let start=0;start<=6-count;start++){
+      for(let lo=1;lo<=max;lo++){
+        const lists=Array.from({length:count},(_,s)=>{
+          const a=[];
+          if(open&&allowed.has(pc(tuning[start+s])))a.push(0);
+          for(let f=lo;f<=Math.min(max,lo+span);f++)if(allowed.has(pc(tuning[start+s]+f)))a.push(f);
+          return a;
+        });
+        if(lists.some(a=>!a.length))continue;
+        const visit=(arr)=>{
+          if(arr.length<count){for(const f of lists[arr.length])visit([...arr,f]);return;}
+          const pos=arr.filter(f=>f>0),min=pos.length?Math.min(...pos):0;
+          if(pos.length?min!==lo:lo!==1)return;
+          const pitches=arr.map((f,i)=>tuning[start+i]+f);
+          if(new Set(pitches.map(pc)).size!==allowed.size)return;
+          const low=Math.min(...pitches),bassInt=pc(low-root);
+          if(bass>=0&&bassInt!==bass)return;
+          const f=Array(6).fill(-1);arr.forEach((v,i)=>f[start+i]=v);
+          const fingers=fingerEstimate(f);if(playable&&fingers>4)return;
+          const width=pos.length?Math.max(...pos)-min:0;
+          const center=pos.length?pos.reduce((a,b)=>a+b,0)/pos.length:0;
+          const score=width*2+fingers*1.4+Math.abs(center-anchor)*.27+(bassInt===0?0:.3)+start*.08;
+          out.push({f,pitches,bassInt,width,fingers,score});
+        };visit([]);
+      }
+    }
+    return out.sort((a,b)=>a.score-b.score||a.width-b.width).slice(0,limit);
+  }
+  function scaleRun(tuning,root,ints,start,near,max){
+    const candidates=Array.from({length:max+1},(_,f)=>f).filter(f=>pc(tuning[start]+f)===root).sort((a,b)=>Math.abs(a-near)-Math.abs(b-near));
+    const steps=[...ints,12];let best=null;
+    for(const f0 of candidates){
+      const base=tuning[start]+f0;const opts=steps.map((n,i)=>i===0?[[start,f0]]:tuning.flatMap((m,s)=>{const f=base+n-m;return s>=start&&f>=0&&f<=max?[[s,f]]:[];}));
+      if(opts.some(x=>!x.length))continue;
+      const visit=(path)=>{
+        if(path.length===opts.length){
+          const fs=path.map(p=>p[1]),width=Math.max(...fs)-Math.min(...fs);
+          const score=width*3+Math.abs(f0-near)*1.1+path.reduce((a,p,i)=>a+(i?Math.abs(p[1]-path[i-1][1])*.1:0),0);
+          if(!best||score<best.score)best={path,width,score,base};return;
+        }
+        for(const p of opts[path.length])if(!path.length||p[0]>=path[path.length-1][0])visit([...path,p]);
+      };visit([]);
+    }
+    return best;
+  }
+  // YIN-style normalized difference; pre-average decimation reduces computation.
+  function pitch(input,rate){
+    const factor=Math.max(1,Math.floor(rate/12000));
+    const n=Math.floor(input.length/factor),x=new Float32Array(n);
+    let avg=0,power=0;
+    for(let i=0;i<n;i++){let a=0;for(let k=0;k<factor;k++)a+=input[i*factor+k];x[i]=a/factor;avg+=x[i];}
+    avg/=n;for(let i=0;i<n;i++){x[i]-=avg;power+=x[i]*x[i];}
+    const rms=Math.sqrt(power/n);if(rms<.0025)return null;
+    const sr=rate/factor,w=Math.floor(n/2),max=Math.min(n-w-1,Math.ceil(sr/45)),min=Math.max(2,Math.floor(sr/1500));
+    if(max<=min)return null;
+    const d=new Float32Array(max+1);d[0]=1;let sum=0;
+    for(let t=1;t<=max;t++){let v=0;for(let i=0;i<w;i++){let z=x[i]-x[i+t];v+=z*z;}sum+=v;d[t]=sum>0?v*t/sum:1;}
+    let lag=-1;
+    for(let t=min;t<max;t++)if(d[t]<.12){while(t<max&&d[t+1]<d[t])t++;lag=t;break;}
+    if(lag<0){let best=min;for(let t=min+1;t<=max;t++)if(d[t]<d[best])best=t;if(d[best]>.20)return null;lag=best;}
+    let p=lag;
+    if(lag>1&&lag<max){const a=d[lag-1],b=d[lag],c=d[lag+1],den=a-2*b+c;if(Math.abs(den)>1e-9)p+=Math.max(-.5,Math.min(.5,.5*(a-c)/den));}
+    const f=sr/p;return f>=45&&f<=1500?{f,confidence:1-d[lag],rms}:null;
+  }
+  return {names,pc,note,hz,midi,types,scales,presets,aliases,chordShapes,scaleRun,pitch,fingerEstimate};
+})();(function app(){
+  'use strict';
+  const {names,pc,note,hz,midi,types,scales,presets,aliases,chordShapes,scaleRun,pitch}=window.GL;
+  const $=id=>document.getElementById(id);
+  const opt=(arr,chosen)=>arr.map(([v,t])=>'<option value="'+v+'"'+(String(v)===String(chosen)?' selected':'')+'>'+t+'</option>').join('');
+  const store={get(k,d){try{return JSON.parse(localStorage.getItem('gl.'+k))??d;}catch{return d;}},set(k,v){try{localStorage.setItem('gl.'+k,JSON.stringify(v));}catch{}}};
+  let tuning=store.get('tuning',presets.fourths),preset=store.get('preset','fourths'),a4=store.get('a4',440),maxFret=store.get('frets',24),favorites=store.get('favorites',[]),tab='tuner',selected=-1,ctx=null,stream=null,source=null,analyser=null,raf=0,request=0,starting=false,toneUntil=0,history=[],lastTime=0,lastGood=0;
+  if(!Array.isArray(tuning)||tuning.length!==6||tuning.some(v=>!Number.isInteger(v)||v<24||v>76)){tuning=[...presets.fourths];preset='fourths';}
+  if(!Number.isFinite(a4)||a4<415||a4>466)a4=440;
+  if(![19,20,21,22,24].includes(maxFret))maxFret=24;
+  if(!Array.isArray(favorites))favorites=[];
+  const num=n=>n>0?'+'+n:String(n);
+  const noteOpts=names.map((n,i)=>[i,n]);
+  for(const id of ['croot','sroot','proot'])$(id).innerHTML=opt(noteOpts,4);
+  $('ctype').innerHTML=opt(types.map((v,i)=>[i,v[1]+' '+(v[0]||'Maj')]),8);
+  $('stype').innerHTML=opt(scales.map((v,i)=>[i,v[0]]),0);
+  $('preset').value=preset;$('a4').value=a4;$('frets').value=maxFret;
+  function range(){
+    $('range').textContent='音域 '+note(Math.min(...tuning))+' – '+note(Math.max(...tuning)+maxFret);
+    $('tuningSummary').textContent=tuning.map(note).join(' · ');
+  }
+  function renderSettings(){
+    $('strings').innerHTML=tuning.map((n,i)=>'<label class="stringSetting"><span>第 '+(6-i)+' 弦</span><select data-string="'+i+'">'+opt(Array.from({length:53},(_,j)=>[j+24,note(j+24)]),n)+'</select><small>'+hz(n,a4).toFixed(2)+' Hz</small></label>').join('');
+    $('strings').querySelectorAll('select').forEach(el=>el.onchange=()=>{tuning[+el.dataset.string]=+el.value;preset='custom';$('preset').value=preset;changed();});
+    const x=tuning.map((n,i)=>i===0?null:n-tuning[i-1]).slice(1);
+    $('intervals').textContent='相鄰空弦半音差：'+x.join(' · ');
+    range();
+  }
+  function renderTargets(){
+    $('targets').innerHTML='<button data-target="-1" class="'+(selected===-1?'active':'')+'">自動</button>'+tuning.map((n,i)=>'<button data-target="'+i+'" class="'+(i===selected?'active':'')+'"><small>'+(6-i)+' 弦</small><b>'+note(n)+'</b><small>'+hz(n,a4).toFixed(1)+' Hz</small></button>').join('');
+    $('targets').querySelectorAll('button').forEach(b=>b.onclick=()=>{selected=+b.dataset.target;history=[];renderTargets();resetMeter();});
+  }
+  function changed(){store.set('tuning',tuning);store.set('preset',preset);store.set('a4',a4);store.set('frets',maxFret);history=[];renderSettings();renderTargets();resetMeter();renderCurrent();}
+  $('preset').onchange=()=>{preset=$('preset').value;if(presets[preset])tuning=[...presets[preset]];changed();};
+  $('a4').onchange=()=>{a4=Math.min(466,Math.max(415,Number($('a4').value)||440));$('a4').value=a4;changed();};
+  $('frets').onchange=()=>{maxFret=+$('frets').value;changed();};
+  $('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;document.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==tab);$('tabs').querySelectorAll('button').forEach(v=>{v.classList.toggle('active',v===b);v.setAttribute('aria-selected',v===b?'true':'false');});if(tab!=='tuner')stopMic();renderCurrent();});
+  function renderCurrent(){if(tab==='chords')renderChords();if(tab==='scales')renderScale();if(tab==='pat')renderPat();if(tab==='favorites')renderFavorites();}
+  function resetMeter(msg='撥一條弦，讓聲音自然延續'){
+    $('actual').textContent='—';$('actualHz').textContent='— Hz';$('cents').textContent='—';$('needle').setAttribute('transform','rotate(0 160 145)');$('needle').setAttribute('stroke','#82929d');$('tuneStatus').textContent=msg;$('tuneStatus').className='status';$('targetInfo').textContent=selected===-1?'自動辨識目標弦':'目標 '+note(tuning[selected])+' · '+hz(tuning[selected],a4).toFixed(2)+' Hz';
+  }
+  function setMeter(f){
+    const m=midi(f,a4),rounded=Math.round(m);
+    let idx=selected;
+    if(idx<0)idx=tuning.reduce((best,n,i)=>Math.abs(n-m)<Math.abs(tuning[best]-m)?i:best,0);
+    const target=tuning[idx],cent=(m-target)*100;
+    $('actual').textContent=note(rounded);$('actualHz').textContent=f.toFixed(2)+' Hz';$('cents').textContent=(cent>0?'+':'')+cent.toFixed(1)+' cents';
+    $('targetInfo').textContent='第 '+(6-idx)+' 弦 · 目標 '+note(target)+' / '+hz(target,a4).toFixed(2)+' Hz';
+    const good=Math.abs(cent)<=4,col=good?'#54d6a0':'#ffbb70';
+    $('needle').setAttribute('transform','rotate('+Math.max(-65,Math.min(65,cent/50*65))+' 160 145)');$('needle').setAttribute('stroke',col);
+    $('tuneStatus').className='status '+(good?'good':'warn');
+    $('tuneStatus').textContent=good?'音準正確':Math.abs(cent)>100?'差距超過一個半音，確認弦與八度':cent>0?'偏高 · 放鬆弦':'偏低 · 微調拉緊';
+  }
+  async function audio(){
+    if(!ctx||ctx.state==='closed'){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('此瀏覽器不支援 Web Audio');ctx=new AC();}
+    if(ctx.state!=='running')await ctx.resume();return ctx;
+  }
+  function stopMic(){
+    request++;starting=false;cancelAnimationFrame(raf);raf=0;
+    if(source){try{source.disconnect();}catch{}source=null;}
+    if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}
+    analyser=null;history=[];lastTime=0;lastGood=0;$('mic').textContent='開始調音';$('mic').disabled=false;$('micState').textContent='麥克風未啟用';resetMeter();
+  }
+  async function startMic(){
+    if(stream||starting){stopMic();return;}
+    if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){$('micState').textContent='需要 HTTPS 或 localhost，請從發布的網站開啟。';return;}
+    const token=++request;starting=true;$('mic').textContent='取消';$('micState').textContent='等待麥克風授權…';
+    try{
+      const ac=await audio();if(token!==request)return;
+      const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},video:false});
+      if(token!==request){s.getTracks().forEach(t=>t.stop());return;}
+      stream=s;starting=false;source=ac.createMediaStreamSource(s);analyser=ac.createAnalyser();analyser.fftSize=8192;source.connect(analyser);
+      s.getTracks().forEach(t=>t.onended=()=>{if(stream===s)stopMic();});
+      const buffer=new Float32Array(analyser.fftSize);$('mic').textContent='停止調音';$('micState').textContent='麥克風已啟用 · 僅在本機分析';
+      const loop=t=>{
+        if(!analyser||token!==request)return;
+        if(t-lastTime>85){lastTime=t;
+          if(performance.now()<toneUntil){history=[];resetMeter('播放參考音中');}
+          else{analyser.getFloatTimeDomainData(buffer);const p=pitch(buffer,ac.sampleRate);
+            if(p){const prev=history[history.length-1];if(prev&&Math.abs(12*Math.log2(p.f/prev))>.65)history=[];history.push(p.f);if(history.length>3)history.shift();if(history.length>=2){setMeter([...history].sort((a,b)=>a-b)[Math.floor(history.length/2)]);lastGood=t;}}
+            else if(t-lastGood>420){history=[];resetMeter('等待清晰的單音');}
+          }
+        }raf=requestAnimationFrame(loop);
+      };raf=requestAnimationFrame(loop);
+    }catch(e){if(token!==request)return;stopMic();$('micState').textContent=e.name==='NotAllowedError'?'麥克風權限未允許；請檢查瀏覽器網站設定。':('無法啟用麥克風：'+e.message);}
+  }
+  $('mic').onclick=startMic;
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&(stream||starting))stopMic();});
+  window.addEventListener('pagehide',stopMic);
+  async function play(pitches,sequence=false){
+    try{
+      const ac=await audio();const now=ac.currentTime;const duration=sequence?.28:1.25;
+      toneUntil=performance.now()+1000*(duration+(sequence?(pitches.length-1)*.33:0)) + 450;
+      pitches.forEach((n,i)=>{const t=now+(sequence?i*.33:0),o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=hz(n,a4);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.15/(sequence?1:Math.sqrt(pitches.length)),t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+duration+.03);});
+    }catch(e){$('micState').textContent='無法播放：'+e.message;}
+  }
+  $('tone').onclick=()=>play([tuning[selected<0?0:selected]]);
+  $('allTones').onclick=()=>play(tuning,true);
+  function fingerDiagram(f,root,show=tuning){
+    const positives=f.filter(x=>x>0),lo=positives.length?Math.min(...positives):1,hi=Math.max(lo+3,...f),rows=hi-lo+1,dy=31,h=rows*dy+68;
+    let svg='<svg class="diagram" viewBox="0 0 220 '+h+'" role="img" aria-label="和弦指板">';
+    for(let r=0;r<=rows;r++)svg+='<line x1="32" y1="'+(32+r*dy)+'" x2="192" y2="'+(32+r*dy)+'" stroke="currentColor" opacity=".25"/>';
+    for(let i=0;i<6;i++){
+      const x=32+i*32;
+      svg+='<text x="'+x+'" y="12" class="tiny" text-anchor="middle">'+(6-i)+'</text><line x1="'+x+'" y1="32" x2="'+x+'" y2="'+(32+rows*dy)+'" stroke="currentColor" opacity=".55" stroke-width="'+(2.5-i*.28)+'"/>';
+      if(f[i]<0)svg+='<text x="'+x+'" y="26" class="tiny" text-anchor="middle">×</text>';
+      else{
+        const n=show[i]+f[i],isRoot=pc(n)===root,y=f[i]===0?23:32+(f[i]-lo+.5)*dy;
+        svg+='<circle cx="'+x+'" cy="'+y+'" r="'+(f[i]===0?6:12)+'" fill="'+(isRoot?'#e8856b':'#4bd4b1')+'"/>';
+        if(f[i]>0)svg+='<text x="'+x+'" y="'+(y+4)+'" class="dotText" text-anchor="middle">'+pc(n-root)+'</text>';
+        svg+='<text x="'+x+'" y="'+(h-10)+'" class="tiny" text-anchor="middle">'+names[pc(n)]+'</text>';
+      }
+    }
+    for(let r=0;r<rows;r++)svg+='<text x="17" y="'+(32+(r+.5)*dy+4)+'" class="tiny" text-anchor="middle">'+(lo+r)+'</text>';
+    return svg+'</svg>';
+  }
+  const fmt=f=>f.map(n=>n<0?'×':n).join(' – ');
+  const pitchesFor=(f,t=tuning)=>f.flatMap((v,i)=>v<0?[]:[t[i]+v]);
+  function card(s,root,id,otherT=tuning,save=true){
+    const f=s.f,p=s.pitches||pitchesFor(f,otherT),b=pc(Math.min(...p)-root);
+    const title=names[root]+id+(b?'/'+names[pc(root+b)]:'');
+    const alias=aliases(p).filter(a=>a.name!==names[root]+id).map(a=>a.name);
+    const el=document.createElement('article');el.className='voicing';
+    el.innerHTML='<div class="voicingHead"><strong>'+title+'</strong><small>低音 '+names[pc(root+b)]+'</small></div>'+fingerDiagram(f,root,otherT)+'<b class="tabnums">'+fmt(f)+'</b><small>跨度 '+(s.width??'—')+' 格 · 約 '+(s.fingers??'—')+' 指</small>'+(alias.length?'<small class="alias">同音組：'+alias.join(' / ')+'</small>':'')+'<div class="actions"><button class="listen">試聽</button>'+(save?'<button class="fav">收藏</button>':'<button class="remove">移除</button>')+'</div>';
+    el.querySelector('.listen').onclick=()=>play(p);
+    const fav=el.querySelector('.fav');if(fav)fav.onclick=()=>{const item={f:[...f],root,id,tuning:[...otherT],width:s.width,fingers:s.fingers};const k=JSON.stringify([item.f,item.root,item.id,item.tuning]);if(!favorites.some(v=>JSON.stringify([v.f,v.root,v.id,v.tuning])===k)){favorites.push(item);store.set('favorites',favorites);}fav.textContent='已收藏';};
+    const remove=el.querySelector('.remove');if(remove)remove.onclick=()=>{favorites=favorites.filter(v=>!(JSON.stringify([v.f,v.root,v.id,v.tuning])===JSON.stringify([f,root,id,otherT])));store.set('favorites',favorites);renderFavorites();};
+    return el;
+  }
+  let chordTimer;
+  function chordTypeChanged(){
+    const [id,label,ints]=types[+$('ctype').value];
+    $('ccount').value=String(Math.max(3,ints.length));
+    $('cshell').checked=false;$('cshell').disabled=!(ints.length>=4&&ints.includes(7)&&id!=='add9');
+    $('cbass').innerHTML=opt([[-1,'不限'],...ints.map(n=>[n,n===0?'根音 (0)':n+' 半音'])],-1);
+    renderChords();
+  }
+  function renderChords(){
+    const [id,label,full]=types[+$('ctype').value],root=+$('croot').value;
+    const ints=$('cshell').checked?full.filter(n=>n!==7):full;
+    const bassPrev=+$('cbass').value;
+    $('cbass').innerHTML=opt([[-1,'不限'],...ints.map(n=>[n,n===0?'根音 (0)':n+' 半音'])],ints.includes(bassPrev)?bassPrev:-1);
+    $('chordFormula').textContent=names[root]+id+' · '+full.join('、')+' 半音'+($('cshell').checked?'；省略 5 度後 '+ints.join('、'):'')+' · '+ints.map(n=>names[pc(root+n)]).join(' ');
+    const options={count:+$('ccount').value,max:maxFret,span:+$('cspan').value,open:$('copen').checked,bass:+$('cbass').value,anchor:+$('cpos').value,limit:60,playable:$('cplayable').checked};
+    const found=chordShapes(tuning,root,ints,options),box=$('chordResults');box.replaceChildren();
+    const shown=new Set();
+    if(options.bass<0){for(const i of ints){const s=found.find(x=>x.bassInt===i);if(s){box.append(card(s,root,id));shown.add(s.f.join(','));}}}
+    for(const s of found){if(shown.has(s.f.join(',')))continue;if(box.children.length>=24)break;box.append(card(s,root,id));}
+    $('chordCount').textContent=found.length?'顯示 '+box.children.length+' 組；先呈現不同低音，再依難度排序。':'沒有符合的指型；可增加弦數、跨度，或允許空弦。';
+  }
+  $('ctype').onchange=chordTypeChanged;
+  $('cshell').onchange=()=>{if($('cshell').checked)$('ccount').value=String(types[+$('ctype').value][2].length-1);renderChords();};
+  for(const id of ['croot','ccount','cspan','copen','cbass','cplayable'])$(id).onchange=renderChords;
+  $('cpos').oninput=()=>{$('cposLabel').textContent=$('cpos').value;clearTimeout(chordTimer);chordTimer=setTimeout(renderChords,100);};
+  function board(root,ints,run){
+    const w=48*(maxFret+1)+36,h=236;let out='<svg viewBox="0 0 '+w+' '+h+'" style="width:'+w+'px;height:'+h+'px" role="img" aria-label="吉他音階指板">';
+    const mode=$('slabels').value;
+    for(let f=0;f<=maxFret;f++){
+      const x=36+f*48;if([3,5,7,9,12,15,17,19,21,24].includes(f))out+='<rect x="'+(x-20)+'" y="28" width="40" height="184" rx="4" fill="currentColor" opacity=".045"/>';
+      out+='<text x="'+x+'" y="17" text-anchor="middle" class="tiny">'+f+'</text><line x1="'+(x+24)+'" y1="28" x2="'+(x+24)+'" y2="212" stroke="currentColor" opacity=".18"/>';
+    }
+    for(let i=0;i<6;i++){
+      const s=5-i,y=44+i*31;out+='<text x="12" y="'+(y+4)+'" text-anchor="middle" class="tiny">'+(6-s)+'</text><line x1="28" y1="'+y+'" x2="'+(w-8)+'" y2="'+y+'" stroke="currentColor" stroke-width="'+(1+i*.35)+'" opacity=".45"/>';
+      for(let f=0;f<=maxFret;f++){const v=pc(tuning[s]+f-root);if(!ints.includes(v))continue;const active=run?.path.some(p=>p[0]===s&&p[1]===f),x=36+f*48;out+='<circle cx="'+x+'" cy="'+y+'" r="12" fill="'+(v===0?'#e8856b':'#4bd4b1')+'" opacity="'+(run&&!active?.25:1)+'"'+(active?' stroke="white" stroke-width="1.5"':'')+'/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" class="dotText" opacity="'+(run&&!active?.45:1)+'">'+(mode==='note'?names[pc(tuning[s]+f)]:v)+'</text>';}
+    }
+    return out+'</svg>';
+  }
+  function renderScale(){
+    const root=+$('sroot').value,[label,ints]=scales[+$('stype').value],cycle=[...ints,12];
+    $('scaleTitle').textContent=names[root]+' '+label;
+    $('scaleSteps').innerHTML='<div><small>相對根音格數</small><b>'+cycle.join(' · ')+'</b></div><div><small>相鄰音距</small><b>'+cycle.slice(1).map((n,i)=>n-cycle[i]).join(' · ')+'</b></div><div><small>組成音</small><b>'+cycle.map(n=>names[pc(root+n)]).join(' · ')+'</b></div>';
+    const run=$('smodule').checked?scaleRun(tuning,root,ints,6-(+$('sstring').value),+$('spos').value,maxFret):null;
+    $('fretboard').innerHTML=board(root,ints,run);
+    if(run){$('scaleRun').textContent=run.path.map((p,i)=>(6-p[0])+'弦/'+p[1]+'格 '+names[pc(root+cycle[i])]).join(' → ')+'（跨度 '+run.width+' 格）';$('scalePlay').onclick=()=>play(cycle.map(n=>run.base+n),true);}
+    else{$('scaleRun').textContent=$('smodule').checked?'此弦組無法容納完整一個八度，請換粗一點的起始弦。':'顯示全部音階音，紅色為根音。';$('scalePlay').onclick=()=>play(cycle.map(n=>48+root+n),true);}
+  }
+  for(const id of ['sroot','stype','slabels','smodule','sstring'])$(id).onchange=renderScale;
+  $('spos').oninput=()=>{$('sposLabel').textContent=$('spos').value;renderScale();};
+  function renderPat(){
+    const root=+$('proot').value,dim=$('pkind').value==='dim7',ints=dim?[0,3,6,9]:[0,4,8],id=dim?'dim7':'aug';
+    const best=chordShapes(tuning,root,ints,{max:maxFret,span:5,count:ints.length,bass:0,anchor:5,limit:1})[0];
+    $('patFormula').textContent=names[root]+id+'：'+ints.join('、')+' · '+(dim?'任一音下降半音，形成屬七，下降的音是新根音。':'任一音升高半音成小三；降低半音成大三。新根音取決於被移動的音。');
+    const list=$('patResults');list.replaceChildren();if(best){list.append(card(best,root,id));for(let i=0;i<6;i++)if(best.f[i]>=0){for(const delta of dim?[-1]:[-1,1]){const f=[...best.f];f[i]+=delta;if(f[i]<0||f[i]>maxFret)continue;const p=pitchesFor(f),match=aliases(p).find(a=>a.id===(dim?'7':delta>0?'m':''));if(!match)continue;const span=Math.max(...f.filter(v=>v>0))-Math.min(...f.filter(v=>v>0));const el=card({f,pitches:p,width:Number.isFinite(span)?span:0,fingers:window.GL.fingerEstimate(f)},match.root,match.id);const desc=document.createElement('small');desc.textContent='第 '+(6-i)+' 弦 '+(delta>0?'升高':'降低')+' 1 格';el.prepend(desc);list.append(el);}}}
+    else list.textContent='沒有符合母指型的排列。';
+    const n=d=>names[pc(root+d)];
+    $('minorMap').innerHTML='<tr><td>'+n(0)+'m7</td><td>'+n(0)+'m7 / Dorian</td><td>同根小調素材，依調性選擇</td></tr><tr><td>'+n(0)+'maj7</td><td>'+n(4)+'m7</td><td>上方小七琶音；省略根音的 maj9</td></tr><tr><td>'+n(0)+'7</td><td>'+n(7)+'m6</td><td>上方小六琶音；省略根音的 9</td></tr><tr><td>'+n(0)+'m7♭5</td><td>'+n(3)+'m6</td><td>完全相同的四個音</td></tr><tr><td>'+n(0)+'7alt</td><td>'+n(1)+' 旋律小調</td><td>爵士 altered scale；非自然小調</td></tr>';
+  }
+  $('proot').onchange=renderPat;$('pkind').onchange=renderPat;
+  function renderFavorites(){const box=$('favResults');box.replaceChildren();for(const v of favorites){if(!v||!Array.isArray(v.f)||!Array.isArray(v.tuning)||!types.some(t=>t[0]===v.id))continue;const el=card(v,v.root,v.id,v.tuning,false);const desc=document.createElement('small');desc.textContent='調音 '+v.tuning.map(note).join(' ');el.prepend(desc);box.append(el);}if(!box.children.length)box.textContent='尚無收藏。請在和弦或 Pat 頁面選擇喜歡的指型。';}
+  $('installHelp').onclick=()=>{const d=$('installDialog');if(d.showModal)d.showModal();else d.setAttribute('open','');};
+  $('closeHelp').onclick=()=>{const d=$('installDialog');if(d.close)d.close();else d.removeAttribute('open');};
+  renderSettings();renderTargets();resetMeter();chordTypeChanged();
+  if('serviceWorker'in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+})();</script></body></html>
